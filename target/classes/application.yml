@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: netflix-discovery
+  config:
+    import: optional:file:./config.yaml
+  datasource:
+    url: ${database.url:jdbc:sqlite:netflix.db}
+    driver-class-name: ${database.driver:org.sqlite.JDBC}
+    hikari:
+      maximum-pool-size: 1
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+  graphql:
+    graphiql:
+      enabled: true
+      path: /graphiql
+    schema:
+      locations: classpath:graphql/
+
+server:
+  address: ${app.host:0.0.0.0}
+  port: ${app.port:8080}
+
+logging:
+  level:
+    com.netflix.discovery: DEBUG
+    org.springframework.modulith: DEBUG

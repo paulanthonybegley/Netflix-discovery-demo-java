@@ -1,0 +1,17 @@
+database:
+  url: "jdbc:sqlite:netflix.db"
+  driver: "org.sqlite.JDBC"
+
+app:
+  host: "0.0.0.0"
+  port: 8080
+
+spring:
+  application:
+    name: netflix-discovery
+  graphql:
+    graphiql:
+      enabled: true
+      path: /graphiql
+    schema:
+      locations: classpath:graphql/

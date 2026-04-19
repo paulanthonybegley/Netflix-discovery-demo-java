@@ -1,0 +1,51 @@
+type Query {
+    # Discovery queries
+    searchTitles(query: String!, limit: Int): [Title!]!
+    browseByCategory(category: String!, limit: Int): [Title!]!
+    
+    # Title details
+    getTitle(id: ID!): Title
+    
+    # Recommendations
+    getTrending(limit: Int): [Title!]!
+    getTopRated(limit: Int): [Title!]!
+    getRecommendations(userId: ID, limit: Int): [Title!]!
+    getSimilarTitles(titleId: ID!, limit: Int): [Title!]!
+    getNewReleases(limit: Int): [Title!]!
+    
+    # User preferences
+    getWatchHistory(userId: ID!): [Title!]!
+    getMyList(userId: ID!): [Title!]!
+    getContinueWatching(userId: ID!, limit: Int): [Title!]!
+}
+
+type Title {
+    id: ID!
+    title: String!
+    type: String!
+    synopsis: String
+    releaseYear: Int
+    rating: Float
+    categories: [Category!]!
+    artworks(type: String): [Artwork!]!
+}
+
+type Category {
+    id: ID!
+    name: String!
+}
+
+type Artwork {
+    id: ID!
+    url: String!
+    width: Int
+    height: Int
+    type: String
+}
+
+type Mutation {
+    addToMyList(userId: ID!, titleId: ID!): Boolean!
+    removeFromMyList(userId: ID!, titleId: ID!): Boolean!
+    updateWatchProgress(userId: ID!, titleId: ID!, progressSeconds: Int!): Boolean!
+    markAsCompleted(userId: ID!, titleId: ID!): Boolean!
+}
